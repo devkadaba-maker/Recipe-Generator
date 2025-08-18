@@ -1,195 +1,266 @@
-# Smart Cooking App 🍳
+# Recipe Generator App
 
-A React-based cooking application that uses Google's Gemini AI to generate personalized recipes from ingredient photos. The app provides a complete cooking experience from ingredient recognition to step-by-step cooking guidance.
+A smart cooking application that generates recipes from ingredient photos using AI, with integrated pricing plans and subscription management.
 
-## Features ✨
+## Features
 
-### 📸 **Ingredient Recognition**
-- Take photos of ingredients using your device camera
-- Upload existing photos as an alternative
-- Switch between front and back cameras
-- AI-powered ingredient analysis
+### 🍳 Recipe Generation
+- **AI-Powered**: Uses Google Gemini AI to analyze ingredient photos and generate unique recipes
+- **Smart Analysis**: Automatically identifies ingredients and suggests cooking methods
+- **Multiple Recipes**: Generates 3 different recipe options per photo
 
-### 🍽️ **Recipe Generation**
-- Generate 3 unique recipes based on your ingredients
-- Each recipe includes:
-  - Creative title and description
-  - Cook time and serving size
-  - Difficulty level
-  - Key ingredients list
-  - Visual recipe representation
+### 📱 Enhanced Recipe Details
+- **Comprehensive Instructions**: Detailed step-by-step cooking guidance with timing estimates
+- **Pro Tips**: Expert cooking tips and techniques for each step
+- **Visual Layout**: Beautiful, organized presentation of ingredients and instructions
 
-### 📖 **Recipe Details**
-- Comprehensive ingredient lists with quantities
-- Step-by-step cooking instructions
-- Pro cooking tips and techniques
-- Serving suggestions
-- Estimated timing for each step
+### 🎯 Live Cooking Mode
+- **Interactive Guidance**: Step-by-step cooking with progress tracking
+- **Built-in Timers**: Customizable timers for each cooking step
+- **Progress Tracking**: Visual progress bar and step completion tracking
+- **Responsive Design**: Optimized for both desktop and mobile use
 
-### 👨‍🍳 **Live Cooking Mode**
-- Interactive step-by-step cooking guidance
-- Progress tracking with visual indicators
-- Customizable cooking timers
-- Step completion tracking
-- Navigation between steps
-- Quick timer presets (5, 10, 15 minutes)
+### 💳 Pricing Plans
+- **Basic Plan ($9.99/month)**: 2 recipes per day with standard features
+- **Legend Plan ($19.99/month)**: Unlimited recipes with premium features
+- **Free Tier**: 1 recipe per day for new users
 
-## Tech Stack 🛠️
+### 🔐 Subscription Management
+- **Plan Management**: Easy upgrade/downgrade between plans
+- **Usage Tracking**: Daily recipe generation limits and remaining counts
+- **Account Dashboard**: Comprehensive subscription overview
 
-- **Frontend**: React 18, Tailwind CSS
-- **AI Integration**: Google Gemini API
-- **Camera**: React Webcam
-- **Icons**: Lucide React
-- **Styling**: Custom CSS with Tailwind utilities
+## Tech Stack
 
-## Prerequisites 📋
+### Frontend
+- **React 18**: Modern React with hooks and functional components
+- **Tailwind CSS**: Utility-first CSS framework for responsive design
+- **Lucide React**: Beautiful, customizable icons
+- **React Webcam**: Camera integration for photo capture
 
-- Node.js (v16 or higher)
-- npm or yarn
+### Backend
+- **Node.js**: JavaScript runtime
+- **Express**: Web application framework
+- **Stripe**: Payment processing and subscription management
+- **CORS**: Cross-origin resource sharing support
+
+### AI Services
+- **Google Gemini AI**: Advanced AI model for recipe generation
+- **Image Analysis**: Computer vision for ingredient recognition
+
+## Setup Instructions
+
+### Prerequisites
+- Node.js 16+ and npm
 - Google Gemini API key
-
-## Setup Instructions 🚀
+- Stripe account and API keys
 
 ### 1. Clone and Install Dependencies
 
 ```bash
-# Navigate to the project directory
-cd smart-cooking-app
+git clone <repository-url>
+cd Recipe-Generator
 
-# Install dependencies
+# Install frontend dependencies
 npm install
+
+# Install backend dependencies
+cd server
+npm install
+cd ..
 ```
 
-### 2. Configure Gemini API
+### 2. Environment Configuration
 
-1. Get your API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Create a `.env` file in the root directory:
+#### Frontend (.env)
+Create a `.env` file in the root directory:
 
 ```env
-REACT_APP_GEMINI_API_KEY=your_actual_api_key_here
+REACT_APP_GEMINI_API_KEY=your_gemini_api_key_here
+REACT_APP_API_URL=http://localhost:5000
 ```
 
-### 3. Start the Development Server
+#### Backend (.env)
+Create a `.env` file in the `server` directory:
 
+```env
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key_here
+STRIPE_PUBLISHABLE_KEY=pk_test_your_stripe_publishable_key_here
+PORT=5000
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:3000
+```
+
+### 3. Stripe Setup
+
+1. **Create a Stripe Account**: Sign up at [stripe.com](https://stripe.com)
+2. **Get API Keys**: Navigate to Developers > API keys in your Stripe dashboard
+3. **Create Products and Prices**:
+   - Basic Plan: $9.99/month
+   - Legend Plan: $19.99/month
+4. **Update Configuration**: Replace the placeholder keys in your `.env` file
+
+### 4. Google Gemini Setup
+
+1. **Get API Key**: Visit [Google AI Studio](https://makersuite.google.com/app/apikey)
+2. **Enable Gemini API**: Ensure the Gemini API is enabled for your project
+3. **Add to Environment**: Include your API key in the frontend `.env` file
+
+### 5. Start the Application
+
+#### Start Backend Server
+```bash
+cd server
+npm run dev
+```
+
+#### Start Frontend (in a new terminal)
 ```bash
 npm start
 ```
 
-The app will open in your browser at `http://localhost:3000`
+The application will be available at:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
 
-## Usage Guide 📱
+## Usage Guide
 
-### Taking Photos
-1. **Camera Mode**: Use your device camera to capture ingredients
-2. **Upload Mode**: Upload existing photos from your device
-3. **Tips**: Ensure good lighting and include all ingredients in frame
+### Getting Started
+1. **Open the App**: Navigate to the camera view
+2. **Take a Photo**: Capture ingredients or upload an existing image
+3. **Generate Recipes**: AI will analyze and create 3 unique recipes
+4. **Choose Recipe**: Select your preferred option for detailed instructions
+5. **Start Cooking**: Enter live cooking mode for step-by-step guidance
 
-### Recipe Generation
-1. After taking a photo, the AI analyzes your ingredients
-2. Three unique recipes are generated with:
-   - Recipe titles and descriptions
-   - Cook times and serving sizes
-   - Difficulty levels
-   - Key ingredients
+### Subscription Management
+1. **View Plans**: Click the Crown icon in the header
+2. **Choose Plan**: Select Basic or Legend based on your needs
+3. **Manage Account**: Click the Settings icon for subscription details
+4. **Upgrade/Downgrade**: Change plans anytime from your account dashboard
 
-### Recipe Details
-1. Click on any recipe card to view detailed information
-2. Review ingredients, instructions, and cooking tips
-3. Click "Start Cooking Now" to enter live cooking mode
+### Daily Limits
+- **Free Users**: 1 recipe per day
+- **Basic Plan**: 2 recipes per day
+- **Legend Plan**: Unlimited recipes
+- **Reset Time**: Daily at midnight (local time)
 
-### Live Cooking Mode
-1. **Step Navigation**: Use Previous/Next buttons or click on step numbers
-2. **Timers**: Add custom timers or use quick presets
-3. **Progress Tracking**: Mark steps as complete and track overall progress
-4. **Tips**: Each step includes helpful cooking tips and timing estimates
+## API Endpoints
 
-## API Integration 🔌
+### Health Check
+- `GET /api/health` - Server status
 
-The app integrates with Google's Gemini API for:
-- **Image Analysis**: Ingredient recognition from photos
-- **Recipe Generation**: Creating unique recipes based on ingredients
-- **Detailed Instructions**: Expanding basic recipes into comprehensive cooking guides
+### Stripe Integration
+- `POST /api/stripe/create-customer` - Create new customer
+- `POST /api/stripe/create-subscription` - Create subscription
+- `GET /api/stripe/subscription/:id` - Get subscription details
+- `POST /api/stripe/cancel-subscription` - Cancel subscription
+- `GET /api/stripe/prices` - List available prices
 
-### API Endpoints Used
-- `gemini-pro-vision`: For image analysis and recipe generation
-- `gemini-pro`: For detailed recipe expansion
+## Development
 
-## Project Structure 📁
-
+### Project Structure
 ```
-src/
-├── components/
-│   ├── CameraCapture.js      # Camera and photo capture
-│   ├── Header.js             # App header and navigation
-│   ├── RecipeGrid.js         # Recipe display grid
-│   ├── RecipeDetail.js       # Detailed recipe view
-│   └── LiveCookMode.js       # Interactive cooking mode
-├── services/
-│   └── geminiService.js      # Gemini API integration
-├── App.js                    # Main app component
-├── index.js                  # React entry point
-└── index.css                 # Global styles and Tailwind
+Recipe-Generator/
+├── src/
+│   ├── components/          # React components
+│   ├── services/            # API services
+│   └── App.js              # Main application
+├── server/                  # Backend server
+│   ├── server.js           # Express server
+│   └── package.json        # Backend dependencies
+├── public/                  # Static assets
+└── package.json            # Frontend dependencies
 ```
 
-## Customization 🎨
+### Key Components
+- **CameraCapture**: Photo capture and upload functionality
+- **RecipeGrid**: Display generated recipe options
+- **RecipeDetail**: Comprehensive recipe information
+- **LiveCookMode**: Interactive cooking guidance
+- **PricingPlans**: Subscription plan selection
+- **SubscriptionManager**: Account and usage management
 
 ### Styling
-- Modify `tailwind.config.js` for color schemes and custom styles
-- Update `src/index.css` for global styles and component classes
-- Customize component-specific styles in individual component files
+- **Tailwind CSS**: Utility-first CSS framework
+- **Custom Components**: Reusable UI components with consistent styling
+- **Responsive Design**: Mobile-first approach with responsive breakpoints
 
-### API Prompts
-- Edit prompts in `src/services/geminiService.js` to modify:
-  - Recipe generation behavior
-  - Instruction detail level
-  - Output format preferences
+## Testing
 
-## Troubleshooting 🔧
+### Frontend Testing
+```bash
+npm test
+```
+
+### Backend Testing
+```bash
+cd server
+npm test
+```
+
+### Manual Testing
+1. **Photo Capture**: Test camera functionality and image upload
+2. **Recipe Generation**: Verify AI recipe creation
+3. **Subscription Flow**: Test plan selection and management
+4. **Daily Limits**: Verify usage tracking and restrictions
+
+## Deployment
+
+### Frontend (Netlify/Vercel)
+1. Build the application: `npm run build`
+2. Deploy the `build` folder to your hosting platform
+3. Set environment variables in your hosting platform
+
+### Backend (Heroku/Railway)
+1. Set environment variables in your hosting platform
+2. Deploy the `server` folder
+3. Update frontend API URL to point to your deployed backend
+
+## Troubleshooting
 
 ### Common Issues
 
-1. **Camera Not Working**
-   - Ensure HTTPS connection (required for camera access)
+#### Camera Not Working
+- Ensure HTTPS in production (required for camera access)
    - Check browser permissions for camera access
-   - Try refreshing the page
+- Try different browsers if issues persist
 
-2. **API Errors**
-   - Verify your Gemini API key is correct
-   - Check API quota and billing status
-   - Ensure proper environment variable setup
+#### Recipe Generation Fails
+- Verify Gemini API key is correct
+- Check API quota and limits
+- Ensure image format is supported (JPEG/PNG)
 
-3. **Build Issues**
-   - Clear `node_modules` and reinstall dependencies
-   - Check Node.js version compatibility
-   - Verify all required dependencies are installed
+#### Stripe Integration Issues
+- Verify Stripe API keys are correct
+- Check Stripe dashboard for webhook configuration
+- Ensure proper CORS configuration
 
-### Performance Tips
-- Use high-quality photos for better ingredient recognition
-- Close other browser tabs to free up memory
-- Ensure stable internet connection for API calls
+#### Daily Limits Not Working
+- Clear browser localStorage if testing
+- Check server timezone configuration
+- Verify subscription status in Stripe dashboard
 
-## Contributing 🤝
+### Support
+For additional support or questions:
+1. Check the troubleshooting section above
+2. Review Stripe and Google Gemini documentation
+3. Open an issue in the project repository
+
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Test thoroughly
+4. Add tests if applicable
 5. Submit a pull request
 
-## License 📄
+## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-## Support 💬
+## Acknowledgments
 
-For support or questions:
-- Create an issue in the GitHub repository
-- Check the troubleshooting section above
-- Review the API documentation for Gemini integration
-
----
-
-**Happy Cooking! 🎉**
-
-Transform your ingredients into delicious meals with the power of AI and this smart cooking companion.
-# Recipe-Generator
+- **Google Gemini AI** for recipe generation capabilities
+- **Stripe** for payment processing and subscription management
+- **Tailwind CSS** for the beautiful UI framework
+- **React Community** for the excellent development tools

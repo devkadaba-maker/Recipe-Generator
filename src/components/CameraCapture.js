@@ -1,11 +1,31 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Webcam from 'react-webcam';
-import { Camera, RotateCcw, Upload, AlertCircle } from 'lucide-react';
+import { Camera, RotateCcw, Upload, AlertCircle, Crown, Zap } from 'lucide-react';
+import stripeService from '../services/stripeService';
 
 const CameraCapture = ({ onImageCapture, loading, error }) => {
   const [capturedImage, setCapturedImage] = useState(null);
   const [facingMode, setFacingMode] = useState('environment'); // environment for back camera
+  const [remainingRecipes, setRemainingRecipes] = useState(0);
+  const [currentPlan, setCurrentPlan] = useState(null);
   const webcamRef = useRef(null);
+
+  useEffect(() => {
+    loadUsageInfo();
+  }, []);
+
+  const loadUsageInfo = async () => {
+    try {
+      const [remaining, subscription] = await Promise.all([
+        stripeService.getRemainingRecipesToday(),
+        stripeService.getCurrentSubscription()
+      ]);
+      setRemainingRecipes(remaining);
+      setCurrentPlan(subscription?.planId || null);
+    } catch (error) {
+      console.error('Error loading usage info:', error);
+    }
+  };
 
   const videoConstraints = {
     width: 1280,
@@ -44,6 +64,21 @@ const CameraCapture = ({ onImageCapture, loading, error }) => {
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const getPlanIcon = () => {
+    if (currentPlan === 'legend') {
+      return <Crown className="w-5 h-5 text-yellow-500" />;
+    } else if (currentPlan === 'basic') {
+      return <Zap className="w-5 h-5 text-blue-500" />;
+    }
+    return null;
+  };
+
+  const getPlanName = () => {
+    if (currentPlan === 'legend') return 'Legend Plan';
+    if (currentPlan === 'basic') return 'Basic Plan';
+    return 'Free Plan';
   };
 
   if (capturedImage) {
@@ -106,6 +141,33 @@ const CameraCapture = ({ onImageCapture, loading, error }) => {
           </p>
         </div>
 
+        {/* Usage Status */}
+        <div className="mb-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center space-x-2">
+              {getPlanIcon()}
+              <span className="font-semibold text-blue-900">{getPlanName()}</span>
+            </div>
+            <span className="text-sm text-blue-600 font-medium">
+              {remainingRecipes === 'Unlimited' ? '∞' : `${remainingRecipes} remaining`}
+            </span>
+          </div>
+          
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-blue-700">
+              {remainingRecipes === 'Unlimited' 
+                ? 'Unlimited recipe generation'
+                : `You can generate ${remainingRecipes} more recipe${remainingRecipes !== 1 ? 's' : ''} today`
+              }
+            </span>
+            {remainingRecipes === 0 && (
+              <span className="text-red-600 font-medium">
+                Daily limit reached
+              </span>
+            )}
+          </div>
+        </div>
+
         {error && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
             <div className="flex items-center space-x-2 text-red-700">
@@ -144,10 +206,15 @@ const CameraCapture = ({ onImageCapture, loading, error }) => {
         <div className="space-y-4">
           <button
             onClick={capture}
-            className="w-full btn-primary text-lg py-4"
+            disabled={remainingRecipes === 0}
+            className={`w-full text-lg py-4 rounded-lg transition-all duration-200 ${
+              remainingRecipes === 0
+                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                : 'btn-primary hover:shadow-lg'
+            }`}
           >
             <Camera className="w-6 h-6 inline mr-2" />
-            Take Photo
+            {remainingRecipes === 0 ? 'Daily Limit Reached' : 'Take Photo'}
           </button>
           
           <div className="relative">
@@ -177,6 +244,21 @@ const CameraCapture = ({ onImageCapture, loading, error }) => {
             <li>• Avoid shadows and reflections</li>
           </ul>
         </div>
+
+        {remainingRecipes === 0 && (
+          <div className="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+            <div className="flex items-start space-x-2">
+              <AlertCircle className="w-5 h-5 text-yellow-500 mt-0.5" />
+              <div>
+                <p className="text-yellow-800 font-medium mb-1">Daily Limit Reached</p>
+                <p className="text-yellow-700 text-sm">
+                  You've reached your daily recipe generation limit. 
+                  {!currentPlan && ' Consider upgrading to generate more recipes!'}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

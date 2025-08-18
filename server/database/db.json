@@ -1,0 +1,57 @@
+{
+  "users": [
+    {
+      "id": "1755505170331",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "$2b$10$qpkAnQj9f719DOZNChfVkeiZqO3ucDKKr.aVW4Ob0VBiSiJDDr71C",
+      "createdAt": "2025-08-18T08:19:30.331Z",
+      "updatedAt": "2025-08-18T08:19:30.331Z"
+    },
+    {
+      "id": "1755505328106",
+      "name": "Dev Kadaba",
+      "email": "dev.kadaba@gmail.com",
+      "password": "$2b$10$gcH4OlaVo1ZMrMio83ITQe4VbU7t.Vff1.qhCdlCFwY956seX6wfi",
+      "createdAt": "2025-08-18T08:22:08.106Z",
+      "updatedAt": "2025-08-18T08:22:08.106Z"
+    }
+  ],
+  "recipes": [],
+  "subscriptions": [
+    {
+      "id": "1755505187908",
+      "userId": "1755505170331",
+      "planId": "basic",
+      "status": "active",
+      "currentPeriodStart": "2025-08-18T08:19:47.908Z",
+      "currentPeriodEnd": "2025-09-17T08:19:47.908Z",
+      "stripeCustomerId": "test@example.com",
+      "stripePriceId": "price_1RxN7x05g9huCUqVJq10Nqnr",
+      "createdAt": "2025-08-18T08:19:47.908Z",
+      "updatedAt": "2025-08-18T08:19:47.908Z"
+    },
+    {
+      "id": "1755505341580",
+      "userId": "1755505328106",
+      "planId": "basic",
+      "status": "active",
+      "currentPeriodStart": "2025-08-18T08:22:21.580Z",
+      "currentPeriodEnd": "2025-09-17T08:22:21.580Z",
+      "stripeCustomerId": "dev.kadaba@gmail.com",
+      "stripePriceId": "price_1RxN7x05g9huCUqVJq10Nqnr",
+      "createdAt": "2025-08-18T08:22:21.580Z",
+      "updatedAt": "2025-08-18T08:22:21.581Z"
+    }
+  ],
+  "cooking_sessions": [
+    {
+      "id": "1755505196124",
+      "userId": "1755505170331",
+      "recipeTitle": "Test Recipe",
+      "recipeId": "123",
+      "type": "recipe_generation",
+      "createdAt": "2025-08-18T08:19:56.124Z"
+    }
+  ]
+}
